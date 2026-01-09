@@ -10,10 +10,6 @@ toIndices rows = Set.fromList [ (r, c) | (r, row) <- zip [0..] rows
                                        , (c, val) <- zip [0..] row
                                        , val == '@' ]
 
--- loop :: (Eq a) => ((a, b) -> (a, b)) -> (a, b) -> (a, b)
--- loop f (x, y) = 
---   let (x', y') = f (x, y) 
---   in if x' == x then (x, y) else loop f (x', y')
 loop :: (Eq a) => (a -> a) -> a -> a
 loop f s = 
   let nextS = f s 

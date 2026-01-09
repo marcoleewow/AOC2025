@@ -1,0 +1,76 @@
+cabal-version: 2.4
+name:           aoc2025
+version:        0.1.0.0
+build-type:     Simple
+
+common common-settings
+  default-language: Haskell2010
+  hs-source-dirs:   .
+  build-depends:
+      base >=4.14 && <5
+    , containers
+    , split
+
+executable day1-part1
+  import:      common-settings
+  main-is:     day1/part1.hs
+
+executable day1-part2
+  import:      common-settings
+  main-is:     day1/part2.hs
+
+executable day2-part1
+  import:      common-settings
+  main-is:     day2/part1.hs
+
+executable day2-part2
+  import:      common-settings
+  main-is:     day2/part2.hs
+
+executable day3-part1
+  import:      common-settings
+  main-is:     day3/part1.hs
+
+executable day3-part2
+  import:      common-settings
+  main-is:     day3/part2.hs
+
+executable day4-part1
+  import:      common-settings
+  main-is:     day4/part1.hs
+
+executable day4-part2
+  import:      common-settings
+  main-is:     day4/part2.hs
+
+executable day5-part1
+  import:      common-settings
+  main-is:     day5/part1.hs
+
+executable day5-part2
+  import:      common-settings
+  main-is:     day5/part2.hs
+
+executable day6-part1
+  import:      common-settings
+  main-is:     day6/part1.hs
+
+executable day6-part2
+  import:      common-settings
+  main-is:     day6/part2.hs
+
+executable day7-part1
+  import:      common-settings
+  main-is:     day7/part1.hs
+
+executable day7-part2
+  import:      common-settings
+  main-is:     day7/part2.hs
+
+executable day8-part1
+  import:      common-settings
+  main-is:     day8/part1.hs
+
+executable day8-part2
+  import:      common-settings
+  main-is:     day8/part2.hs
