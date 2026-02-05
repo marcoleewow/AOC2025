@@ -14,8 +14,6 @@ findJoltage batteries = read (concatMap show result)
         selectDigits 0 _ = []
         selectDigits numbersNeeded remaining =
           maxDigit : selectDigits (numbersNeeded - 1) (drop (maxIdx + 1) remaining)
-          where
-            end = length remaining - numbersNeeded + 1
-            window = take end remaining
-            (maxDigit, maxIdx) =
-              maximumBy maxByDigitThenLeft (zip window [0..])
+          where end = length remaining - numbersNeeded + 1
+                window = take end remaining
+                (maxDigit, maxIdx) = maximumBy maxByDigitThenLeft (zip window [0..])

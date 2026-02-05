@@ -1,15 +1,10 @@
-main = interact $ show . sum . concatMap invalidIDs . split (==',') . head . lines
-
-split :: (Char -> Bool) -> String -> [String]
-split p s = case dropWhile p s of
-            "" -> []
-            s' -> w : split p s''
-              where (w, s'') = break p s'
+import Data.List.Split (splitOn)
+main = interact $ show . sum . concatMap invalidIDs . splitOn "," . head . lines
 
 invalidIDs :: String -> [Int]
 invalidIDs range = filter isRepeated rangeIDs
-  where start :: Int = read . head $ split (=='-') range
-        end :: Int = read . last $ split (=='-') range
+  where start = read . head $ splitOn "-" range
+        end = read . last $ splitOn "-" range
         rangeIDs = [start..end]
 
 isRepeated :: Int -> Bool
